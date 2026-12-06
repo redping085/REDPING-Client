@@ -48,6 +48,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Change package id
+        run: |
+          sed -i -E 's/(applicationId[[:space:]]*=?[[:space:]]*")com\.v2ray\.ang(")/\1com.redping.client\2/' V2rayNG/app/build.gradle.kts
+          grep -n 'applicationId' V2rayNG/app/build.gradle.kts
+          grep -q 'com.redping.client' V2rayNG/app/build.gradle.kts
+
       - name: Build APK
         working-directory: V2rayNG
         run: ./gradlew assemblePlaystoreDebug
